@@ -48,6 +48,12 @@
     function intersect(arr1, arr2) {
         return arr1.filter(@(_, v) arr2.find(v) != null);
     }
+    function uniq(arr, sort = false) {
+        local res = [];
+        foreach (x in arr) if (res.find(x) == null) res.push(x);
+        if (sort) res.sort();
+        return res;
+    }
 
     function first(arr, pred) {
         foreach (item in arr) {
