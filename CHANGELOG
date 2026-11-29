@@ -3,6 +3,9 @@
 - made public Rand.index() and .insert()
 - made public Player.traitType()
 - added Util.weakTableRef()
+- added Array.uniq()
+- dropped unintended dep on Adam's hooks
+- fixed Player.addTraits() ignoring good = false
 
 2.6
 - Player.addTraits() respects excludes by default
