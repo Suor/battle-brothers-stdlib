@@ -161,6 +161,8 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
     ]
     function traitType(traitId) {
         if (this.SosoTraitIds.find(traitId) != null) return "SOSO";
+        // Legends gives it -3 Melee Defense
+        if (traitId == "trait.deathwish" && "Hooks" in getroottable() && ::Hooks.hasMod("mod_legends")) return "SOSO";
         if (this.BadTraitIds.find(traitId) != null) return "BAD";
         return "GOOD";
     }

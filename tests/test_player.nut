@@ -140,6 +140,10 @@ local traitIds = {};
 foreach (t in ::Const.CharacterTraits) traitIds[t[1]] <- t[0];
 assertEq(player.getSkills().Skills.map(@(s) Player.traitType(traitIds[s.Script])).filter(@(_, t) t == "GOOD"), [])
 assertSkillsNum(3)
+assertEq(Player.traitType("trait.deathwish"), "GOOD");
+::Hooks <- {hasMod = @(_id) _id == "mod_legends"};
+assertEq(Player.traitType("trait.deathwish"), "SOSO");
+delete ::Hooks;
 print("Player: traits OK\n");
 
 // Background excludes are respected: only the non-excluded trait can be added
