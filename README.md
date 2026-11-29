@@ -490,6 +490,11 @@ local result = Array.without([1, 2, 1, 3], 1); // [2, 3]
 
 Returns a new array with elements present in both `arr1` and `arr2`.
 
+#### `uniq(arr, sort = false)`
+
+Returns a new array with no dups, keeping the first occurrence of each element. 
+Sorts the result if `sort` is true.
+
 
 ## Table
 
@@ -1103,6 +1108,7 @@ Any suggestions, bug reports, other feedback are welcome. The best place for it 
     - [`diff(arr1, arr2)`](#diffarr1-arr2)
     - [`without(arr, ...values)`](#withoutarr-values)
     - [`intersect(arr1, arr2)`](#intersectarr1-arr2)
+    - [`uniq(arr, sort = false)`](#uniqarr-sort--false)
 - [Table](#table)
     - [`get(table, key, def = null)`](#gettable-key-def--null)
     - [`keys(table)`](#keystable)
