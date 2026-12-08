@@ -30,6 +30,7 @@ install: check-compile test
 	@set -e;
 	FILENAME=$(DATA_DIR)$(MOD_NAME)_TMP.zip;
 	zip --filesync -r "$${FILENAME}" $(SOURCES);
+	../mods/_scripts/stamp_build.sh "$${FILENAME}" $(SOURCES);
 
 check-compile:
 	@set -e
