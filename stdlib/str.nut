@@ -28,7 +28,7 @@ Str = ::std.Str <- {
 
     function split(sep, s, count = 2147483647) {
         local parts = [], seplen = sep.len(), n = 0, prev = 0, pos;
-        while (n < count && (pos = s.find(sep, prev))) {
+        while (n < count && (pos = s.find(sep, prev)) != null) {
             parts.push(s.slice(prev, pos));
             prev = pos + seplen;
             n++;
