@@ -148,7 +148,6 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
     SosoTraitIds = [
         "trait.drunkard"
         "trait.fat"
-        "trait.impatient"
         "trait.huge"
         "trait.tiny"
         "trait.paranoid"
@@ -169,8 +168,13 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
     ]
     function traitType(traitId) {
         if (this.SosoTraitIds.find(traitId) != null) return "SOSO";
-        // Legends gives it -3 Melee Defense
-        if (traitId == "trait.deathwish" && "Hooks" in getroottable() && ::Hooks.hasMod("mod_legends")) return "SOSO";
+        if ("Hooks" in getroottable()) {
+            // Legends gives it -3 Melee Defense
+            if (traitId == "trait.deathwish" && ::Hooks.hasMod("mod_legends")) return "SOSO";
+            // Can't wait in Legends, -5 to both defenses in Hardened
+            if (traitId == "trait.impatient"
+                && (::Hooks.hasMod("mod_legends") || ::Hooks.hasMod("mod_hardened"))) return "SOSO";
+        }
         if (this.BadTraitIds.find(traitId) != null) return "BAD";
         return "GOOD";
     }
@@ -199,9 +203,7 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
 
         local self = this;
         local pool = ::Const.CharacterTraits.filter(function (_, t) {
-            if (!_opts.good && self.traitType(t[0]) == "GOOD") return false;
-            if (!_opts.bad && self.BadTraitIds.find(t[0]) != null) return false;
-            if (!_opts.soso && self.SosoTraitIds.find(t[0]) != null) return false;
+            if (!_opts[self.traitType(t[0]).tolower()]) return false;
             return !_player.getSkills().hasSkill(t[0]);
         });
 

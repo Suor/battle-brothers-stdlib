@@ -140,10 +140,26 @@ local traitIds = {};
 foreach (t in ::Const.CharacterTraits) traitIds[t[1]] <- t[0];
 assertEq(player.getSkills().Skills.map(@(s) Player.traitType(traitIds[s.Script])).filter(@(_, t) t == "GOOD"), [])
 assertSkillsNum(3)
-assertEq(Player.traitType("trait.deathwish"), "GOOD");
+local function typesWith(_mod) {
+    ::Hooks <- {hasMod = @(_id) _id == _mod};
+    local types = ["trait.deathwish" "trait.impatient"].map(@(id) Player.traitType(id));
+    delete ::Hooks;
+    return types;
+}
+assertEq(["trait.deathwish" "trait.impatient"].map(@(id) Player.traitType(id)), ["GOOD" "GOOD"]);
+assertEq(typesWith("mod_reforged"), ["GOOD" "GOOD"]);
+assertEq(typesWith("mod_legends"), ["SOSO" "SOSO"]);
+assertEq(typesWith("mod_hardened"), ["GOOD" "SOSO"]);
+
+// What is so-so with a mod isn't given without so-so ones
+local origTraits = ::Const.CharacterTraits;
+::Const.CharacterTraits = [["trait.deathwish" "deathwish"], ["trait.impatient" "impatient"]];
 ::Hooks <- {hasMod = @(_id) _id == "mod_legends"};
-assertEq(Player.traitType("trait.deathwish"), "SOSO");
+Player.addTraits(player, 2, {soso = false});
+assertSkillsNum(0);
 delete ::Hooks;
+::Const.CharacterTraits = origTraits;
+
 assertEq(Player.traitType("trait.ph_fear_nobles"), "BAD");
 assertEq(Player.traitType("trait.ph_hate_nobles"), "GOOD");
 foreach (id in ["legend_heavy", "legend_lumbering"])
