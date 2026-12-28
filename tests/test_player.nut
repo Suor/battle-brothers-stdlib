@@ -160,6 +160,8 @@ assertSkillsNum(0);
 delete ::Hooks;
 ::Const.CharacterTraits = origTraits;
 
+assertEq(Player.traitType("trait.addict"), "BAD");
+assertEq(Player.traitType("trait.old"), "SOSO");
 assertEq(Player.traitType("trait.ph_fear_nobles"), "BAD");
 assertEq(Player.traitType("trait.ph_hate_nobles"), "GOOD");
 foreach (id in ["legend_heavy", "legend_lumbering"])

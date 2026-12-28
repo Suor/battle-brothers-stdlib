@@ -104,6 +104,7 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
 
     // Traits
     BadTraitIds = [
+        "trait.addict"
         "trait.ailing"
         "trait.asthmatic"
         "trait.bleeder"
@@ -149,6 +150,7 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
         "trait.drunkard"
         "trait.fat"
         "trait.huge"
+        "trait.old"
         "trait.tiny"
         "trait.paranoid"
         "trait.brute"
