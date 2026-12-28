@@ -137,6 +137,8 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
         "trait.legend_slack"
         // Renamed in Legends 20
         "trait.legend_fear_dark"
+        // Pandora's Hobby
+        "trait.ph_fear_nobles"
         // Legends 18-
         "trait.fear_nobles"
         "trait.frail"
@@ -155,10 +157,14 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
         "trait.legend_aggressive"
         "trait.legend_diurnal"
         "trait.legend_light"
+        "trait.legend_lumbering"
         "trait.legend_double_tongued"
+        // Renamed in Legends 20
+        "trait.legend_heavy"
         // Legends 18-
         "trait.aggressive"
         "trait.light"
+        "trait.heavy"
         "trait.double_tongued"
     ]
     function traitType(traitId) {

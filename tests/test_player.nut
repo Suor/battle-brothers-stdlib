@@ -130,9 +130,9 @@ Player.addTraits(player, 3)
 assertSkillsNum(3)
 
 // Stupid mode
-rng.reset(97);
+rng.reset(71);
 Player.addTraits(player, 1, {bad = false, stupid = true})
-assertSkillsNum(4)
+assertSkillsNum(2) // a so-so one and a good one to make up for it
 // No good traits
 rng.reset(77);
 Player.addTraits(player, 3, {good = false})
@@ -144,6 +144,11 @@ assertEq(Player.traitType("trait.deathwish"), "GOOD");
 ::Hooks <- {hasMod = @(_id) _id == "mod_legends"};
 assertEq(Player.traitType("trait.deathwish"), "SOSO");
 delete ::Hooks;
+assertEq(Player.traitType("trait.ph_fear_nobles"), "BAD");
+assertEq(Player.traitType("trait.ph_hate_nobles"), "GOOD");
+foreach (id in ["legend_heavy", "legend_lumbering"])
+    assertEq(Player.traitType("trait." + id), "SOSO");
+assertEq(Player.traitType("trait.legend_sureshot"), "GOOD");
 print("Player: traits OK\n");
 
 // Background excludes are respected: only the non-excluded trait can be added
