@@ -28,6 +28,40 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
         _player.m.Talents = array(::Const.Attributes.COUNT, 0);
     }
 
+    // Makes talents given by somebody else look as rolled here: _min and up to _max by _chance
+    function fitTalents(_player, _min, _max, _chance, _opts = null) {
+        _opts = Util.extend({weighted = false, probs = [60 30 10]}, _opts || {});
+        if (_player.m.Talents.len() == 0) this.clearTalents(_player);
+
+        local talents = _player.m.Talents, bg = _player.getBackground();
+        local weights = _opts.weighted && bg ? this.calcAttributeWeights(bg)
+                                             : array(::Const.Attributes.COUNT, 1);
+        local given = [];
+        foreach (i, stars in talents) if (stars > 0) given.push(i);
+
+        local num = _min + Rand.poly(_max - _min, _chance);
+        // The game gives 3, more is a gift
+        if (given.len() > 3) num = ::Math.max(num, ::Math.min(given.len(), _max));
+
+        local kept = given.len() <= num ? given
+            : Rand.take(num, given, given.map(@(i) weights[i]));
+        foreach (i in given)
+            talents[i] = kept.find(i) == null ? 0
+                : this._fitStars(talents[i], this._starProbs(_opts.probs, weights[i]));
+        this.addTalents(_player, num - kept.len(), _opts);
+    }
+
+    // The same luck with other probabilities: a roll within the part these stars take in the game
+    function _fitStars(_stars, _probs) {
+        local bounds = [0 0.6 0.9 1.0];
+        local roll = Rand.float(bounds[_stars - 1], bounds[_stars]) * Util.sum(_probs);
+        return roll < _probs[0] ? 1 : roll < _probs[0] + _probs[1] ? 2 : 3;
+    }
+
+    function _starProbs(_probs, _weight) {
+        return [_probs[0], _probs[1] * (_weight + 1) / 2, _probs[2] * _weight];
+    }
+
     function addTalents(_player, _num, _opts = null) {
         _opts = Util.extend({
             weighted = false
@@ -67,10 +101,7 @@ local Util = ::std.Util, Rand = ::std.Rand.using(::std.rng);
         // Roll ralent stars
         local probsStr = array(8, "-");
         foreach (i in chosen) {
-            local w = weights[i];
-            local probs = clone _opts.probs;
-            probs[2] *= w;           // 3 stars
-            probs[1] *= (w + 1) / 2; // 2 stars
+            local probs = this._starProbs(_opts.probs, weights[i]);
             _player.m.Talents[i] = Rand.choice([1 2 3], probs);
             if (this.Debug) {
                 local psum = probs[0] + probs[1] + probs[2];

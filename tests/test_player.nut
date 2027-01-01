@@ -109,6 +109,38 @@ assertEq(player.m.Talents, [1 2 1 0 1 0 3 1])
 rng.reset(9);
 Player.rerollTalents(player, 6, {weighted = true, excluded = "ignored"});
 assertEq(player.m.Talents, [0 0 1 1 1 1 2 3])
+
+// Talents given by an origin: more added, extra removed, more than 3 kept while they fit in max
+local function fit(_talents, _min, _max, _chance, _opts = null) {
+    rng.reset(9);
+    player.m.Talents = _talents;
+    Player.fitTalents(player, _min, _max, _chance, _opts);
+    return player.m.Talents;
+}
+local count = @(_talents) _talents.filter(@(_, s) s > 0).len();
+local given = @() [0 2 0 2 0 3 0 0], five = @() [1 2 0 2 0 3 1 0];
+assertEq(fit(given(), 3, 3, 0.5), given());
+assertEq([3 4 5].map(@(n) count(fit(given(), n, n, 0))), [3 4 5]);
+assertEq(count(fit(given(), 3, 5, 1)), 5);
+assertEq(count(fit(given(), 1, 1, 0)), 1);
+assertEq(fit(given(), 0, 0, 0), array(8, 0));
+assertEq(count(fit([], 3, 3, 0)), 3);
+assertEq(fit(five(), 3, 5, 0), five());
+assertEq(count(fit(five(), 3, 4, 0)), 4);
+// Those given stay when more are added
+local fitted = fit(given(), 5, 5, 0);
+assertEq([1 3 5].map(@(i) fitted[i]), [2 2 3]);
+
+// Vanilla stars turn into the same shares as rolled with the probabilities asked
+rng.reset(9);
+local shares = [0 0 0], num = 20000, probs = [35 40 25];
+for (local i = 0; i < num; i++) {
+    player.m.Talents = array(8, 0);
+    player.m.Talents[4] = ::std.Rand.using(rng).choice([1 2 3], [60 30 10]);
+    Player.fitTalents(player, 1, 1, 0, {probs = probs});
+    shares[player.m.Talents[4] - 1]++;
+}
+assertEq([0 1 2].map(@(i) ::fabs(100.0 * shares[i] / num - probs[i]) < 1.5), [true true true]);
 print("Player: talents OK\n");
 
 

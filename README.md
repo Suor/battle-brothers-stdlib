@@ -651,6 +651,20 @@ Remove all talents from `player`.
 
 Add `num` talents on top of whatever `player` already has. Won't give more stars in existing talents. `opts` work the same way as in [`Player.rerollTalents()`](#rerolltalentsplayer-num-opts--null).
 
+#### `fitTalents(player, min, max, chance, opts = null)`
+
+Make talents `player` already has, say from a company origin, look as if rolled with these
+settings. There will be `min` talents and up to `max`, each extra one with `chance`: missing are
+added, spare are removed. Stars of those kept go by `probs` and `weighted` with the same luck: 3
+stars given stay 3 unless they are rarer now. If there were more than 3 talents then they are kept
+while fit into `max`. `opts` work the same way as in
+[`Player.rerollTalents()`](#rerolltalentsplayer-num-opts--null).
+
+```squirrel
+// Keep talents given by origin, but have 3 to 5 of them, favoring the background's attributes
+Player.fitTalents(_player, 3, 5, 0.65, {weighted = true})
+```
+
 #### `addTraits(player, num, opts = null)`
 
 Give `num` random traits to `player`. Doesn't consult player's background or other traits' exclusions. `opts` are:
@@ -1131,6 +1145,7 @@ Any suggestions, bug reports, other feedback are welcome. The best place for it 
     - [`rerollTalents(player, num, opts = null)`](#rerolltalentsplayer-num-opts--null)
     - [`clearTalents(player)`](#cleartalentsplayer)
     - [`addTalents(player, num, opts = null)`](#addtalentsplayer-num-opts--null)
+    - [`fitTalents(player, min, max, chance, opts = null)`](#fittalentsplayer-min-max-chance-opts--null)
     - [`addTraits(player, num, opts = null)`](#addtraitsplayer-num-opts--null)
     - [`traitType(traitId)`](#traittypetraitid)
     - [removePermanentInjury\(_player\[, _id\]\)](#removepermanentinjury_player-_id)
