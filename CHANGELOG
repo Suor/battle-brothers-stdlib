@@ -1,3 +1,6 @@
+NEXT
+- Player.traitType(): Legends 20's Nyctophobia is bad, Deathwish is so-so under Legends
+
 2.7
 - made public Flags.pack() and .unpack()
 - made public Rand.index() and .insert()
